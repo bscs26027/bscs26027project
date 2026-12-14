@@ -1,0 +1,2 @@
+# bscs26027_ICT_project
+THE MAIN READ ME FILE LOL

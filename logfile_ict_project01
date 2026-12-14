@@ -1,0 +1,19 @@
+used the model for cloudfare
+@cf/baai/bge-large-en-v1.5 
+ran the collab section 2 
+ran into syntax error 
+fixed it and got the output :
+Created 257 text chunks and embeddings.
+Embedding dimensions: 1024 (chunk size 500, overlap 50)
+
+section 4 promtp is:
+
+you are a chatbot that examines and extracts information from the provided resources
+  and then summarizes and explains the information to user upon request if a question's answer is not available in the given resources , do not generate a false answer but instead elaborate 
+  and inform the user that the question's scope is out of the provided resources .double check it before making the claim .
+  give a consice short answer in form of bullet points the answer should not be lengthy it should fit within a few bulletpoints.
+
+the naming in pinecone i.e the 500 200 1000 represents the chunk size not the chunk overlap
+
+
+

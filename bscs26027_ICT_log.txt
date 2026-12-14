@@ -1,0 +1,96 @@
+Lab 13 – RAG-based Chatbot Log
+
+Task 1: Create GitHub repository
+What I did: Logged in to GitHub and created a new repository.    
+Problems and fixes: No errors. 
+Result: Repository created
+successfully.
+
+Task 2: Create a text file for API keys 
+What I did: Created a text file
+to keep the API keys. 
+Problems and fixes: No errors. 
+Result: API keys were collected and
+saved.
+
+Task 3: Create a Groq account and get an API key 
+What I did: Created/configured the Groq account and obtained the API key.
+Settings or values used: Groq API key obtained. (The actual key is not included in this log.) 
+Problems and fixes: No errors. R
+esult: Groq setup
+completed successfully.
+
+Task 4: Create a Pinecone account and get an API key 
+What I did: Created/configured the Pinecone account and obtained the API key.
+Problems and fixes: No errors. 
+Result: Pinecone setup completed successfully.
+
+Task 5: Create a Cloudflare account and select the embedding model 
+What I did: Created/configured the Cloudflare account and obtained the
+required API details. Selected the embedding model for the lab. 
+Settings or values used: Model = @cf/baai/bge-large-en-v1.5; 
+embedding dimension
+= 1024. 
+Problems and fixes: No errors. 
+Result: Cloudflare setup completed successfully and the required embedding model was selected.
+
+
+Task 6: Open the notebook and set up the connections 
+What I did: Created a new notebook in Google Colab and set up the connections for the
+services. 
+Settings or values used: Google Colab; Cloudflare, Pinecone
+and Groq connections.
+Problems and fixes: Ran into a runtime error.
+Refreshed the session, which fixed the issue. 
+Result: The notebook session worked after refreshing.
+
+
+Task 7: Pass the PDF and create embeddings 
+What I did: Uploaded the PDF,extracted its text, split the text into chunks and generated embeddings
+using Cloudflare.
+Settings or values used: chunk_size = 500;
+chunk_overlap = 50; 
+model = @cf/baai/bge-large-en-v1.5; 
+embedding dimension = 1024. 
+Problems and fixes: No issues. Result: Created 257
+text chunks and embeddings successfully. The output confirmed an
+embedding dimension of 1024.
+INFO : I reran this phase multiple time for values chunk size 200, overlap 20 ; chunk size 500 , overlap 50 ; chunk size 1000 , overlap 100;
+
+Task 8: prompt
+
+You are a chatbot that examines and extracts information from the
+provided resources and then summarizes and explains the information to
+user upon request if a question’s answer is not available in the given
+resources, do not generate a false answer but instead elaborate and
+inform the user that the question’s scope is out of the provided
+resources. Double check it before making the claim. Give a concise short
+answer in form of bullet points. The answer should not be lengthy; it
+should fit within a few bullet points.
+
+Problems and fixes: No errors reported. Result: Custom system prompt
+added to Section 4.
+
+Task 9: Create three indexes with different chunk settings 
+What I did:
+Created the three Pinecone indexes. I ran into an uploading error, so I
+deleted all the previous indexes and created them again. S
+Settings or values used: - Small setup: chunk_size = 200; chunk_overlap = 20; index
+name ends in chunk200. - Medium setup: chunk_size = 500; chunk_overlap =
+50; index name ends in chunk500. - Large setup: chunk_size = 1000;
+chunk_overlap = 100; index name ends in chunk1000. 
+Note: The number in the Pinecone index name (200, 500 or 1000) represents the chunk size,
+not the chunk overlap. 
+Problems and fixes: Ran into an uploading error.
+Deleted all the previous indexes and redid them. 
+Result: The indexes and
+uploads worked successfully after recreating them.
+
+Task 10: Test all three indexes with the same question What I did:
+Tested the indexes and gathered the information for the report. Settings
+or values used: The three chunk configurations: 200/20, 500/50 and
+1000/100. Report file: bscs26027_ict_report. Problems and fixes: No
+further problems reported. Result: Testing was completed and the
+information was gathered in the report.
+
+
